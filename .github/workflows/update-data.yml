@@ -46,6 +46,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/players.js data/league.js data/my-team.js data/matchup.js data/standings.js
           [ -f data/schedule.js ] && git add data/schedule.js
+          [ -f data/settings.js ] && git add data/settings.js
           if git diff --cached --quiet; then
             echo "No changes"
           else
