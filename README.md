@@ -23,7 +23,7 @@ In the **League** panel you can pick any team and see a head-to-head matchup pre
 ## Where the data comes from
 
 `scripts/fetch-espn.mjs` downloads ESPN Fantasy's own player projections and season stats.
-The GitHub Action in `.github/workflows/update-data.yml` runs it (and the league roster download) **every 3 hours** and saves the result to `data/players.js`, so the app stays current as the season goes on.
+The GitHub Action in `.github/workflows/update-data.yml` runs it (and the league roster download) **every hour** and saves the result to `data/players.js`, so the app stays current as the season goes on.
 
 If `data/players.js` is missing, the app falls back to `data/seed-players.js`, a set of hand-made estimates.
 
@@ -43,3 +43,6 @@ To get the latest data on the site, tap **Refresh data** at the top right. It re
 ## How values are calculated
 
 For each category, a player's z-score is `(player − pool average) ÷ pool standard deviation`, where the pool is the top `teams × roster` players. FG%, FT%, 3P% and A/TO are team ratios, so they use volume-weighted impact (`makes − league% × attempts`, or `assists − league A/TO × turnovers`). **Value** is the sum of the categories you have switched on.
+
+
+**More detail.** `HANDOFF.md` is the handover note (league settings, weekly games limit, this week's matchup, open to-dos). The sync also saves `data/settings.js` (league settings ESPN exposes, such as lineup slots and limits) and, in `data/matchup.js`, the opponent's lineup (`opponentLineup`: name plus Starter/Bench/IR); the site does not display the opponent lineup yet.
