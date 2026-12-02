@@ -268,6 +268,11 @@ function currentMatchup(data, myId) {
     opponent: teamName((data.teams || []).find((t) => t.id === them.teamId) || { id: them.teamId }),
     score: { wins: ours.wins ?? 0, losses: ours.losses ?? 0, ties: ours.ties ?? 0 },
     cats,
+    // Which of the opponent's players are in active slots, on the bench or on IR right now.
+    opponentLineup: ((data.teams || []).find((t) => t.id === them.teamId)?.roster?.entries || []).map((e) => ({
+      name: e.playerPoolEntry?.player?.fullName,
+      slot: e.lineupSlotId === 13 ? "IR" : e.lineupSlotId === 12 ? "Bench" : "Starter",
+    })),
   };
 }
 
