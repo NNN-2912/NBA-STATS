@@ -24,7 +24,7 @@ The Claude artifact preview (`claude.ai/artifact/TVKSfkcXd5xsYMvkFPt4B3`) is an 
 |---|---|---|
 | `scripts/fetch-espn.mjs 2027` | `data/players.js` | Projections, season stats and last season for ~475 players. Falls back to `data/seed-players.js` if missing. |
 | `scripts/fetch-schedule.mjs 2027` | `data/schedule.js` | NBA game dates per team. Used for who plays on which day. |
-| `scripts/fetch-league.mjs` | `data/league.js`, `data/my-team.js`, `data/matchup.js`, `data/standings.js` (and `data/settings.js` on the work branch) | All 13 rosters, our lineup slots, this week's score, standings and every week's box scores. |
+| `scripts/fetch-league.mjs` | `data/league.js`, `data/my-team.js`, `data/matchup.js`, `data/standings.js` and `data/settings.js` | All 13 rosters, our lineup slots, this week's score, standings and every week's box scores. |
 
 The data files are generated. **Don't edit them by hand** (they are overwritten). The one exception: the `note` fields in `data/my-team.js` are kept for players who stay on the roster.
 
@@ -49,7 +49,7 @@ The data files are generated. **Don't edit them by hand** (they are overwritten)
 
 ## 4. This week's matchup state (week 7, Nov 30 – Dec 6)
 
-Opponent: **WentToAPSpent200K** (manager: Paolo). Score at the Dec 2 23:21 UTC sync: **7–2 to us**.
+Opponent: **WentToAPSpent200K** (manager: Paolo). Score at the Dec 2 23:52 UTC sync: **7–2 to us**.
 
 | Category | Us | Them | |
 |---|---|---|---|
@@ -69,26 +69,22 @@ Opponent: **WentToAPSpent200K** (manager: Paolo). Score at the Dec 2 23:21 UTC s
 - **Roster notes:** VanVleet is OUT and Podziemski is day-to-day (no games this week). Check ESPN that Giddey and Sarr are in active slots on their game days.
 - **Paolo:** Anthony Edwards (IR) and Stephon Castle are OUT. His active players on Dec 2 were Sabonis, Nembhard, Dosunmu, Green, Queen, McCain and da Silva. He has about 19 games left, all healthy players are being used, and he won't reach the cap. His main risk to us is Edwards or Castle returning.
 
-## 5. On the work branch but not on the main site
+## 5. Branch status
 
-Branch: **`claude/nba-fantasy-stats-checker-5idrqz`** (develop here; don't push elsewhere without permission). It equals `main` plus:
+Everything is merged into `main` (PR #22, Dec 2). That includes the league settings capture (`data/settings.js`), the opponent lineup in `data/matchup.js` (`opponentLineup`, name + Starter/Bench/IR; nothing on the site displays it yet) and this file. Nothing is pending on the work branch.
 
-1. **League settings capture** (`scripts/fetch-league.mjs` + one line in the workflow): writes `data/settings.js` with any limit-related settings ESPN returns, lineup slots and matchup periods.
-2. **Opponent lineup capture** (`scripts/fetch-league.mjs`): adds `opponentLineup` (name + Starter/Bench/IR slot) to `data/matchup.js`. Nothing on the site displays it yet.
-3. This `HANDOFF.md`.
-
-The hourly cron only runs on `main`, so on the branch these files refresh only when a script is pushed. **No pull request has been opened**; open one in the GitHub UI (branch → Compare & pull request) to ship these.
+Branch: **`claude/nba-fantasy-stats-checker-5idrqz`** is the designated development branch. Restart it from `main` before new work and don't push elsewhere without permission. The hourly cron runs on `main` only; on a branch the data files refresh only when a script is pushed.
 
 History note: the branch was reset to `main` on Dec 2 (force-with-lease) because the pre-rename copy had unrelated history. The old tip was `c912ae99f9f4c4b3d45d8f7f01811368f8e5400b`.
 
 ## 6. Open to-dos
 
 **Ship it**
-- [ ] Open and merge a PR for section 5 so the main site gets the settings and opponent-lineup data.
-- [ ] `README.md` says data refreshes "every 3 hours" and still names the old team; the workflow is hourly. Update it.
+- [x] Settings and opponent-lineup data merged to `main` (PR #22).
+- [x] `README.md` updated to say the sync is hourly and to point here.
 
 **Product ideas not built**
-- [ ] Show the opponent's lineup on the dashboard (the data is already saved in `matchup.js` on the branch).
+- [ ] Show the opponent's lineup on the dashboard (the data is already saved in `matchup.js` on `main`).
 - [ ] Save the full-season fantasy schedule (who we play each future week). An earlier version of this was lost in the rename and is not in the scripts now.
 - [ ] Work out the weekly games-limit rule (30 vs 35). ESPN doesn't state it; ask the user for each week's number, or look further in `data/settings.js`.
 - [ ] The "Bye" label on the home page can briefly list the wrong teams right after a team rename. It fixes itself on the next sync.
